@@ -1,0 +1,64 @@
+:root {
+  --bg: #FAFBFC;
+  --surface: #F7F8FA;
+  --surface-2: #EEF0F3;
+  --ink: #1F2937;
+  --ink-muted: #5E6A78;
+  --brand: #0D9488;
+  --brand-hover: #0F766E;
+  --brand-bg: #CCFBF1;
+  --danger: #DC2626;
+  --warning: #F59E0B;
+  --success: #16A34A;
+  --border: #D1D5DB;
+
+  --sidebar-width: 220px;
+  --max-content-width: 1280px;
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 200ms ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: medical-ai-assistant
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: |
+      pip install -r backend/requirements.txt
+      cd frontend && npm install && npm run build
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/settings
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medical-ai-db
+          property: connectionString
+      - key: DEEPSEEK_API_KEY
+        sync: false  # 在 Render Dashboard 中手动填入
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+databases:
+  - name: medical-ai-db
+    plan: free
+    region: singapore
+    ipAllowList: []  # 允许 Render 服务访问
